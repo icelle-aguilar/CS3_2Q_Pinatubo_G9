@@ -5,13 +5,13 @@ from Fos import Expense
 tracker=ExpenseTracker()
 
 while True:
-    print(f"--- EXPENSE TRACKER ---\nWould you want to...")
+    print(f"\n--- EXPENSE TRACKER ---\nWould you want to...")
     print(f" a. add an expense\n b. find an expense\n c. view all expenses")
     print(f" d. remove an expense\n e. count all expenses\n f. exit the program")
     
-    choice=input(f"Enter your choice: ")
-    
-    # 1. ADD EXPENSE
+    choice=input(f"Enter your choice (a/b/c/d/e/f): ")
+
+#ADD
     if choice.startswith("a"):
         print(f"\n--- ADD AN EXPENSE ---")
 
@@ -32,7 +32,7 @@ while True:
 
         print(f"Expense added successfully!")
 
-    # 2. SEARCH EXPENSE
+#FIND
     if choice.startswith("b"):
         print("\n--- FIND AN EXPENSE ---")
 
@@ -49,7 +49,7 @@ while True:
         else:
             print(f"Expense not found.")
 
-    # 3. VIEW ALL EXPENSES
+    #LIST
     if choice.startswith("c"):
         print(f"\n--- EXPENSES LIST ---")
 
@@ -65,7 +65,7 @@ while True:
         else:
             print(f"No expenses recorded.")
 
-    # 4. REMOVE EXPENSE
+#REMOVE
     if choice.startswith("d"):
         print(f"\n--- REMOVE AN EXPENSE ---")
 
@@ -76,12 +76,12 @@ while True:
         else:
             print(f"Expense not found.")
 
-    # 5. COUNT EXPENSES
+#COUNT
     if choice.startswith("e"):
         print("\n--- EXPENSES COUNT ---")
         print(f"Total number of expenses: {tracker.count()}")
 
-    # 6. EXIT
+#EXIT
     if choice.startswith("f"):
         print(f"\n--- EXIT PROGRAM ---")
         print(f"Thank you for using our program!")

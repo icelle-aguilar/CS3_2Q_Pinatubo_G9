@@ -33,56 +33,64 @@ while True:
         print(f"Expense added successfully!")
 
 #FIND
-    if choice.startswith("b"):
+    elif choice.startswith("b"):
         print("\n--- FIND AN EXPENSE ---")
 
-        name = input(f"Enter expense name: ")
-        expense = tracker.getIt(name)
+        if tracker.count()==0:
+            print(f"You need to add an expense first!")
+        else: 
+            name = input(f"Enter expense name: ")
+            expense = tracker.getIt(name)
 
-        if expense:
-            print(f"\nExpense found!")
-            print(f"Name: {expense.name}")
-            print(f"Amount: ₱{expense.amount:.2f}")
-            print(f"Category: {expense.category}")
-            print(f"Date: {expense.date}")
-            print(f"Payment Method: {expense.payment_method}")
-        else:
-            print(f"Expense not found.")
-
-    #LIST
-    if choice.startswith("c"):
-        print(f"\n--- EXPENSES LIST ---")
-
-        expenses = tracker.grabAll()
-
-        if expenses:
-            for expense in expenses:
-                print(f"\nName: {expense.name}")
+            if expense:
+                print(f"\nExpense found!")
+                print(f"Name: {expense.name}")
                 print(f"Amount: ₱{expense.amount:.2f}")
                 print(f"Category: {expense.category}")
                 print(f"Date: {expense.date}")
                 print(f"Payment Method: {expense.payment_method}")
-        else:
-            print(f"No expenses recorded.")
+            else:
+                print(f"Expense not found.")
+
+    #LIST
+    elif choice.startswith("c"):
+        print(f"\n--- EXPENSES LIST ---")
+
+        if tracker.count()==0:
+            print(f"You need to add an expense first!")
+        else: 
+            expenses = tracker.grabAll()
+
+            if expenses:
+                for expense in expenses:
+                    print(f"\nName: {expense.name}")
+                    print(f"Amount: ₱{expense.amount:.2f}")
+                    print(f"Category: {expense.category}")
+                    print(f"Date: {expense.date}")
+                    print(f"Payment Method: {expense.payment_method}")
+            else:
+                print(f"No expenses recorded.")
 
 #REMOVE
-    if choice.startswith("d"):
+    elif choice.startswith("d"):
         print(f"\n--- REMOVE AN EXPENSE ---")
+        if tracker.count()==0:
+            print(f"You need to add an expense first!")
+        else: 
+            name = input(f"Enter expense name to remove: ")
 
-        name = input(f"Enter expense name to remove: ")
-
-        if tracker.removeIt(name):
-            print(f"Expense removed successfully!")
-        else:
-            print(f"Expense not found.")
+            if tracker.removeIt(name):
+                print(f"Expense removed successfully!")
+            else:
+                print(f"Expense not found.")
 
 #COUNT
-    if choice.startswith("e"):
+    elif choice.startswith("e"):
         print("\n--- EXPENSES COUNT ---")
         print(f"Total number of expenses: {tracker.count()}")
 
 #EXIT
-    if choice.startswith("f"):
+    elif choice.startswith("f"):
         print(f"\n--- EXIT PROGRAM ---")
         print(f"Thank you for using our program!")
         break

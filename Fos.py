@@ -1,3 +1,4 @@
+#Trisha Mayelle Z. Fos
 class Expense:
     def __init__(self, name, amount, category, date, payment_method):
         self.name = name

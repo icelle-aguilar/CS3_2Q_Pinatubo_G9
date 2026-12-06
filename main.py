@@ -34,7 +34,7 @@ while True:
 
 #FIND
     elif choice.startswith("b"):
-        print("\n--- FIND AN EXPENSE ---")
+        print(f"\n--- FIND AN EXPENSE ---")
 
         if tracker.count()==0:
             print(f"You need to add an expense first!")
@@ -86,7 +86,7 @@ while True:
 
 #COUNT
     elif choice.startswith("e"):
-        print("\n--- EXPENSES COUNT ---")
+        print(f"\n--- EXPENSES COUNT ---")
         print(f"Total number of expenses: {tracker.count()}")
 
 #EXIT

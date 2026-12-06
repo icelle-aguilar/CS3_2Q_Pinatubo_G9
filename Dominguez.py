@@ -6,7 +6,7 @@ class ExpenseTracker:
         
     def getIt(self, name):
         for expense in self.expenses:
-            if expense.item.lower() == item.lower():
+            if expense.name.lower() == name.lower():
                 return expense
         return None
     def grabAll(self): 
